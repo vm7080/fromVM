@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>माझी shree Sakhi🥀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --storm-black:#01040a;
+    --storm-blue:#06111f;
+    --storm-panel:rgba(4,13,25,.76);
+    --storm-border:rgba(165,220,255,.22);
+    --storm-text:#dceeff;
+    --storm-soft:#a9bed0;
+    --lightning:#f7fcff;
+    --electric:#83e6ff;
+    --electric-deep:#2a8ac8;
+}
+
+/* Marathi / Devanagari kavita font (applied only to the kavita written content) */
+.card p, .card h2{
+    font-family:'Noto Sans Devanagari','Mangal','Noto Serif Devanagari','Noto Sans','Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--storm-black);
+    color:var(--storm-text);
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+    text-rendering:optimizeLegibility;
+    isolation:isolate;
+}
+
+
+/* Dark rainy base background */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:-4;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(73,130,176,.22), transparent 30%),
+      radial-gradient(circle at 78% 8%, rgba(122,201,255,.14), transparent 26%),
+      radial-gradient(circle at 48% 82%, rgba(22,70,118,.30), transparent 42%),
+      linear-gradient(180deg, #010208 0%, #04101d 34%, #030812 68%, #000207 100%);
+    animation:rainSky 18s infinite alternate ease-in-out;
+    will-change:transform, filter;
+}
+
+@keyframes rainSky{
+    0%{transform:scale(1.02) translate3d(0,0,0); filter:brightness(.72) saturate(.88);}
+    48%{filter:brightness(.82) saturate(1);}
+    50%{filter:brightness(1.5) saturate(1.22);}
+    52%{filter:brightness(.78) saturate(.96);}
+    100%{transform:scale(1.09) translate3d(0,-12px,0); filter:brightness(.9) saturate(1.05);}
+}
+
+/* Rain fog / grain */
+body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+    background:
+      repeating-linear-gradient(
+        105deg,
+        rgba(175,220,255,.035) 0px,
+        rgba(175,220,255,.016) 1px,
+        rgba(0,0,0,0) 7px,
+        rgba(0,0,0,0) 16px
+      ),
+      radial-gradient(circle at 20% 72%, rgba(109,163,215,.12), transparent 38%),
+      radial-gradient(circle at 86% 36%, rgba(111,168,223,.10), transparent 40%),
+      linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%, rgba(1,4,10,.34));
+    opacity:.72;
+    animation:scan 5.8s linear infinite, fogPulse 12s ease-in-out infinite;
+    mix-blend-mode:screen;
+}
+
+@keyframes scan{
+    0%{transform:translateY(0)}
+    100%{transform:translate3d(-18px,32px,0)}
+}
+
+@keyframes fogPulse{
+    0%,100%{filter:blur(.1px) brightness(.88)}
+    50%{filter:blur(.8px) brightness(1.18)}
+}
+
+/* Rain and wet glass layers */
+.rain-container{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    overflow:hidden;
+    transform:translateZ(0);
+    contain:layout paint style;
+}
+
+.leaf-layer{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    overflow:hidden;
+    filter:blur(.15px);
+    contain:layout paint style;
+}
+
+.rain-leaf{
+    position:absolute;
+    top:-14vh;
+    width:var(--leaf-w, 22px);
+    height:var(--leaf-h, 12px);
+    border-radius:70% 15% 70% 15%;
+    background:
+      linear-gradient(135deg, rgba(24,58,37,.9), rgba(75,94,41,.72) 52%, rgba(121,77,35,.54));
+    box-shadow:
+      inset 1px 1px 3px rgba(216,255,170,.15),
+      0 10px 22px rgba(0,0,0,.32);
+    opacity:var(--leaf-alpha,.40);
+    transform-origin:50% 50%;
+    animation:leafDrift var(--duration,12s) ease-in-out var(--delay,0s) infinite;
+    will-change:transform;
+}
+
+.rain-leaf::after{
+    content:'';
+    position:absolute;
+    left:8%;
+    right:10%;
+    top:48%;
+    height:1px;
+    background:rgba(207,236,170,.26);
+    transform:rotate(-7deg);
+}
+
+@keyframes leafDrift{
+    0%{transform:translate3d(0,-16vh,0) rotate(var(--start-rot,0deg));}
+    45%{transform:translate3d(var(--mid-x,14vw),48vh,0) rotate(var(--mid-rot,150deg));}
+    100%{transform:translate3d(var(--end-x,-8vw),112vh,0) rotate(var(--end-rot,320deg));}
+}
+
+.rain-container::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.035), transparent 16%, rgba(255,255,255,.018) 17%, transparent 32%),
+      radial-gradient(circle at 18% 20%, rgba(255,255,255,.045), transparent 16%),
+      radial-gradient(circle at 82% 72%, rgba(135,211,255,.04), transparent 20%);
+    opacity:.72;
+    backdrop-filter:blur(1.4px) saturate(1.05);
+    mix-blend-mode:screen;
+}
+
+.rain-container::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(
+        96deg,
+        rgba(255,255,255,.045) 0 1px,
+        transparent 1px 18px
+      );
+    opacity:.22;
+    animation:rainSheet 1.6s linear infinite;
+    filter:blur(.35px);
+}
+
+.rain-streak{
+    position:absolute;
+    top:-26vh;
+    width:1px;
+    height:var(--streak-height, 78px);
+    border-radius:999px;
+    background:
+      linear-gradient(180deg, transparent, rgba(235,249,255,.68), rgba(145,213,255,.20), transparent);
+    box-shadow:
+      0 0 8px rgba(150,219,255,.22);
+    opacity:var(--alpha,.46);
+    filter:blur(var(--streak-blur,.15px));
+    transform:translate3d(0,0,0) rotate(var(--angle,8deg));
+    animation:rainStreak var(--duration,1.35s) linear var(--delay,0s) infinite;
+    will-change:transform;
+}
+
+.glass-drop{
+    position:absolute;
+    top:-16vh;
+    width:var(--drop-w, 9px);
+    height:var(--drop-h, 32px);
+    border-radius:58% 42% 55% 45% / 66% 46% 60% 34%;
+    background:
+      radial-gradient(circle at 35% 18%, rgba(255,255,255,.9) 0 12%, transparent 22%),
+      radial-gradient(circle at 62% 72%, rgba(130,205,245,.30), transparent 38%),
+      linear-gradient(145deg, rgba(255,255,255,.24), rgba(115,194,235,.13) 48%, rgba(0,8,18,.08));
+    box-shadow:
+      inset 2px 3px 5px rgba(255,255,255,.28),
+      inset -3px -6px 10px rgba(0,10,24,.26),
+      0 12px 26px rgba(0,0,0,.22),
+      0 0 16px rgba(143,220,255,.14);
+    opacity:var(--alpha,.54);
+    filter:blur(var(--drop-blur,.15px)) saturate(1.08);
+    backdrop-filter:blur(1px);
+    animation:glassSlide var(--duration,7s) cubic-bezier(.28,.02,.24,1) var(--delay,0s) infinite;
+    will-change:transform, opacity;
+}
+
+.glass-drop::before,
+.glass-drop::after{
+    content:'';
+    position:absolute;
+    pointer-events:none;
+    border-radius:inherit;
+}
+
+.glass-drop::before{
+    inset:12% 52% 48% 18%;
+    background:rgba(255,255,255,.76);
+    filter:blur(.8px);
+}
+
+.glass-drop::after{
+    inset:58% 14% 8% 42%;
+    background:rgba(3,11,25,.22);
+    filter:blur(1px);
+}
+
+@keyframes rainSheet{
+    from{transform:translate3d(0,-16px,0);}
+    to{transform:translate3d(-24px,34px,0);}
+}
+
+@keyframes rainStreak{
+    from{transform:translate3d(0,-28vh,0) rotate(var(--angle,8deg));}
+    to{transform:translate3d(var(--drift,9vw),128vh,0) rotate(var(--angle,8deg));}
+}
+
+@keyframes glassSlide{
+    0%{
+        opacity:0;
+        transform:translate3d(0,-18vh,0) scale(var(--scale,1));
+    }
+    9%, 76%{opacity:var(--alpha,.54);}
+    78%{opacity:calc(var(--alpha,.54) * .7);}
+    100%{
+        opacity:0;
+        transform:translate3d(var(--slide-x,5vw),118vh,0) scale(var(--scale,1));
+    }
+}
+
+/* Clouds overlay */
+.clouds{
+    position:fixed;
+    inset:-20vh -20vw;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      radial-gradient(ellipse at 14% 24%, rgba(80,99,118,.54), transparent 34%),
+      radial-gradient(ellipse at 34% 17%, rgba(26,38,55,.78), transparent 38%),
+      radial-gradient(ellipse at 58% 25%, rgba(66,86,105,.58), transparent 39%),
+      radial-gradient(ellipse at 82% 20%, rgba(16,27,42,.84), transparent 40%),
+      radial-gradient(ellipse at 52% 52%, rgba(29,47,68,.60), transparent 43%),
+      linear-gradient(180deg, rgba(2,7,14,.72) 0%, rgba(1,5,12,.36) 54%, rgba(0,0,0,.62) 100%);
+    filter: blur(20px) saturate(.84) contrast(1.12);
+    opacity:.95;
+    animation:cloudDrift 30s ease-in-out infinite;
+}
+
+.clouds::before,
+.clouds::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.clouds::before{
+    background:
+      radial-gradient(ellipse at 9% 38%, rgba(3,8,17,.92), transparent 34%),
+      radial-gradient(ellipse at 48% 16%, rgba(0,4,12,.84), transparent 42%),
+      radial-gradient(ellipse at 92% 32%, rgba(1,6,15,.88), transparent 36%);
+    filter:blur(28px);
+    opacity:.72;
+    animation:cloudDriftDeep 42s ease-in-out infinite reverse;
+}
+
+.clouds::after{
+    top:5vh;
+    left:58vw;
+    width:18vw;
+    height:58vh;
+    right:auto;
+    bottom:auto;
+    background:linear-gradient(180deg, transparent 0 7%, rgba(248,253,255,.92) 8% 10%, transparent 11% 100%);
+    clip-path:polygon(46% 0, 55% 0, 50% 30%, 69% 30%, 43% 66%, 55% 66%, 33% 100%, 40% 56%, 24% 56%, 43% 29%);
+    filter:drop-shadow(0 0 18px rgba(155,232,255,.95)) drop-shadow(0 0 46px rgba(72,150,255,.55));
+    opacity:0;
+    animation:skyLightning 9s infinite;
+}
+
+@keyframes cloudDrift{
+    0%{transform:translate3d(-4vw, -1vh, 0) scale(1.04)}
+    50%{transform:translate3d(4vw, 1.5vh, 0) scale(1.09)}
+    100%{transform:translate3d(-4vw, -1vh, 0) scale(1.04)}
+}
+
+@keyframes cloudDriftDeep{
+    0%{transform:translate3d(3vw, 0, 0) scale(1.02)}
+    50%{transform:translate3d(-5vw, -1vh, 0) scale(1.08)}
+    100%{transform:translate3d(3vw, 0, 0) scale(1.02)}
+}
+
+@keyframes skyLightning{
+    0%, 41%, 43%, 46%, 100%{opacity:0;}
+    42%{opacity:.95;}
+    44%{opacity:.30;}
+    45%{opacity:.88;}
+}
+
+/* Make main content above rain */
+.card, .hero, footer, .music-btn{
+    position:relative;
+    z-index:2;
+}
+
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:clamp(24px, 5vw, 64px) 20px;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:8vh 7vw;
+    z-index:-1;
+    background:
+      radial-gradient(ellipse at 50% 22%, rgba(129,219,255,.18), transparent 32%),
+      radial-gradient(ellipse at 50% 58%, rgba(5,15,28,.82), transparent 57%);
+    filter:blur(10px);
+    opacity:.92;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:
+      linear-gradient(112deg, transparent 0 46%, rgba(239,251,255,.16) 47%, transparent 48% 100%),
+      radial-gradient(circle at 50% 34%, rgba(144,226,255,.16), transparent 20%);
+    opacity:0;
+    animation:heroFlash 8s infinite;
+    mix-blend-mode:screen;
+}
+
+.hero h1{
+    font-size:clamp(2.2rem, 4vw, 4rem);
+    color:var(--lightning);
+    line-height:1.16;
+    max-width:min(1050px, 92vw);
+    letter-spacing:0;
+    text-shadow:
+      0 0 8px rgba(255,255,255,.95),
+      0 0 22px rgba(130,230,255,.84),
+      0 0 50px rgba(49,138,205,.54),
+      0 12px 36px rgba(0,0,0,.72);
+    animation:lightningTitle 7s infinite;
+}
+
+/* Lightning title accent */
+.hero h1{
+    position:relative;
+}
+
+.hero h1::before{
+    content:'';
+    position:absolute;
+    top:-34%;
+    left:50%;
+    width:3px;
+    height:148%;
+    background:linear-gradient(180deg, transparent, rgba(250,253,255,.96), rgba(103,224,255,.82), transparent);
+    clip-path:polygon(50% 0, 100% 0, 58% 34%, 100% 34%, 30% 100%, 47% 49%, 0 49%);
+    filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 24px rgba(126,226,255,.9));
+    opacity:0;
+    transform:translateX(-50%) rotate(8deg);
+    animation:titleStrike 7s infinite;
+}
+
+.hero h1::after{
+    content: attr(data-title);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    color:rgba(144,229,255,.58);
+    text-shadow:0 0 24px rgba(102,210,255,.62);
+    pointer-events:none;
+    transform:translate3d(2px,-1px,0);
+    opacity:.42;
+    mix-blend-mode:screen;
+    animation:titleGhost 3.2s infinite steps(2,end);
+}
+
+@keyframes titleGhost{
+    0%, 100%{filter:blur(.2px); transform:translate3d(2px,-1px,0); opacity:.28;}
+    50%{filter:blur(0); transform:translate3d(-2px,1px,0); opacity:.56;}
+}
+
+@keyframes titleStrike{
+    0%, 39%, 41%, 44%, 100%{opacity:0;}
+    40%{opacity:.96;}
+    42%{opacity:.34;}
+    43%{opacity:.84;}
+}
+
+@keyframes heroFlash{
+    0%, 39%, 42%, 45%, 100%{opacity:0;}
+    40%{opacity:.50;}
+    43%{opacity:.18;}
+    44%{opacity:.42;}
+}
+
+/* Typing effect glow on rain */
+#typing{
+    margin-top:20px;
+    max-width:700px;
+    font-size:1.1rem;
+    line-height:1.8;
+    color:rgba(217,235,247,.94);
+    text-shadow:0 0 16px rgba(112,190,231,.34);
+}
+
+#typing.glitch{
+    animation:typingWetShimmer 900ms ease-in-out infinite alternate;
+}
+
+@keyframes typingWetShimmer{
+    0%{filter:brightness(1) saturate(1); transform:translate3d(0,0,0);}
+    100%{filter:brightness(1.12) saturate(1.15); transform:translate3d(0,-1px,0);}
+}
+
+
+@keyframes lightningTitle{
+    0%, 37%, 46%, 100%{
+        filter:brightness(1);
+        text-shadow:
+          0 0 8px rgba(255,255,255,.95),
+          0 0 22px rgba(130,230,255,.84),
+          0 0 50px rgba(49,138,205,.54),
+          0 12px 36px rgba(0,0,0,.72);
+    }
+    40%, 43%{
+        filter:brightness(1.45);
+        text-shadow:
+          0 0 12px rgba(255,255,255,1),
+          0 0 34px rgba(173,242,255,.96),
+          0 0 78px rgba(76,165,255,.86),
+          0 0 110px rgba(255,255,255,.36);
+    }
+}
+
+#typing{
+    margin-top:20px;
+    max-width:700px;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+/* Cards */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:50px auto;
+    padding:35px;
+    border-radius:18px;
+    background:
+      linear-gradient(165deg, rgba(8,24,40,.66), rgba(2,9,18,.76)),
+      radial-gradient(circle at 20% 0%, rgba(190,233,255,.10), transparent 36%);
+    backdrop-filter:blur(22px) saturate(1.06);
+    border:1px solid rgba(196,232,255,.24);
+    box-shadow:
+      0 22px 58px rgba(0,0,0,.48),
+      inset 0 1px 0 rgba(255,255,255,.14),
+      inset 0 -1px 0 rgba(120,190,230,.08),
+      0 0 36px rgba(54,150,210,.16);
+
+    opacity:1;
+    transform:translateY(0);
+    transition:opacity .9s ease, transform .9s ease, box-shadow .35s ease, border-color .35s ease;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.12), transparent 5%, transparent 95%, rgba(255,255,255,.08)),
+      repeating-linear-gradient(
+        92deg,
+        transparent 0 32px,
+        rgba(255,255,255,.035) 33px,
+        transparent 35px
+      );
+    opacity:.70;
+}
+
+.card::after{
+    content:'';
+    position:absolute;
+    inset:-35% 0;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(ellipse at 4% 12%, rgba(255,255,255,.42) 0 3px, transparent 4px),
+      radial-gradient(ellipse at 96% 24%, rgba(255,255,255,.32) 0 2px, transparent 3px),
+      linear-gradient(180deg, transparent 0%, rgba(218,244,255,.24) 28%, transparent 36% 100%);
+    background-size:100% 170px, 100% 220px, 100% 280px;
+    opacity:.42;
+    filter:blur(.25px);
+    animation:cardRainFrame 8s linear infinite;
+}
+
+.card > *{
+    position:relative;
+    z-index:1;
+}
+
+.poem-video-card{
+    background:
+      linear-gradient(165deg, rgba(4,14,26,.34), rgba(1,6,14,.46)),
+      radial-gradient(circle at 20% 0%, rgba(190,233,255,.07), transparent 36%);
+}
+
+.poem-card-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    border:0;
+    opacity:.78;
+    filter:brightness(.92) contrast(1.08) saturate(.96) blur(.08px);
+    transform:scale(1.04);
+    pointer-events:none;
+    z-index:0;
+}
+
+.poem-video-card::before{
+    background:
+      linear-gradient(180deg, rgba(0,6,15,.22), rgba(2,10,20,.30)),
+      radial-gradient(circle at 50% 20%, rgba(143,215,255,.08), transparent 38%),
+      linear-gradient(90deg, rgba(255,255,255,.08), transparent 5%, transparent 95%, rgba(255,255,255,.06)),
+      repeating-linear-gradient(
+        92deg,
+        transparent 0 32px,
+        rgba(255,255,255,.022) 33px,
+        transparent 35px
+      );
+    opacity:.64;
+    z-index:1;
+}
+
+.poem-video-card::after{
+    opacity:.22;
+    z-index:1;
+}
+
+.poem-video-card > :not(.poem-card-video){
+    position:relative;
+    z-index:2;
+}
+
+.poem-video-card h2,
+.poem-video-card p{
+    background:rgba(0,7,16,.10);
+    border-radius:8px;
+    padding:.12rem .24rem;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+    text-shadow:
+      0 2px 10px rgba(0,0,0,.86),
+      0 0 14px rgba(112,205,255,.18);
+}
+
+@keyframes cardRainFrame{
+    from{transform:translate3d(0,-12%,0);}
+    to{transform:translate3d(0,18%,0);}
+}
+
+.card.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    border-color:rgba(181,233,255,.36);
+    box-shadow:
+      0 28px 68px rgba(0,0,0,.54),
+      inset 0 1px 0 rgba(255,255,255,.10),
+      0 0 42px rgba(86,188,245,.24);
+}
+
+.card h2{
+    color:#e9fbff;
+    text-align:center;
+    margin-bottom:20px;
+    text-shadow:0 0 18px rgba(120,220,255,.42);
+}
+
+.card p{
+    text-align:center;
+    line-height:2;
+    color:rgba(213,229,241,.90);
+}
+
+/* Gallery */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.gallery img{
+    width:280px;
+    height:280px;
+    object-fit:cover;
+    border-radius:16px;
+    transition:transform .45s ease, filter .45s ease, box-shadow .45s ease;
+    box-shadow:0 18px 42px rgba(0,0,0,.48), 0 0 28px rgba(86,182,237,.18);
+    border:1px solid rgba(166,221,255,.18);
+    filter:saturate(.86) contrast(1.04) brightness(.82);
+}
+
+.gallery img:hover{
+    transform:scale(1.045) translateY(-4px);
+    filter:saturate(1.02) contrast(1.08) brightness(.95);
+    box-shadow:0 24px 56px rgba(0,0,0,.56), 0 0 38px rgba(117,217,255,.30);
+}
+
+.gallery video{
+    width:280px;
+    height:280px;
+    object-fit:cover;
+    border-radius:16px;
+    box-shadow:0 18px 42px rgba(0,0,0,.48), 0 0 28px rgba(86,182,237,.18);
+    border:1px solid rgba(166,221,255,.18);
+    filter:saturate(.9) brightness(.86);
+}
+
+
+/* Music Button */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(4,14,28,.78);
+    color:#e5f7ff;
+    cursor:pointer;
+    z-index:1000;
+    letter-spacing:.2px;
+    box-shadow:0 12px 32px rgba(0,0,0,.42), 0 0 22px rgba(89,185,240,.22);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    font-size:.95rem;
+    border:1px solid rgba(140,200,255,.22);
+    backdrop-filter: blur(6px);
+}
+
+.music-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 42px rgba(0,0,0,.52), 0 0 30px rgba(116,220,255,.34);
+    background:rgba(6,22,42,.92);
+}
+
+
+/* Footer */
+footer{
+
+    text-align:center;
+    padding:60px 20px;
+    font-size:1.1rem;
+    line-height:2;
+    color:rgba(210,229,242,.88);
+    text-shadow:0 0 18px rgba(82,170,222,.20);
+}
+
+.quote{
+    color:#dff7ff;
+    font-style:italic;
+}
+
+/* Cursor rain shimmer */
+.cursor-dot{
+    position:absolute;
+    width:7px;
+    height:13px;
+    background:linear-gradient(160deg, rgba(255,255,255,.78), rgba(116,217,255,.24), rgba(4,17,34,.02));
+    border-radius:60% 40% 56% 44% / 64% 42% 58% 36%;
+    box-shadow:0 0 14px rgba(130,223,255,.30), inset 1px 2px 4px rgba(255,255,255,.24);
+    pointer-events:none;
+    animation:fade .65s linear forwards, pop .65s ease-out;
+    z-index:5;
+}
+
+@keyframes pop{
+    0%{transform:scale(.6);}
+    100%{transform:scale(1);}
+}
+
+
+@keyframes fade{
+    to{
+        opacity:0;
+        transform:translate3d(12px,20px,0) scale(1.8);
+    }
+}
+
+.click-spark{
+    position:fixed;
+    width:3px;
+    height:24px;
+    border-radius:999px;
+    background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(115,224,255,.48), transparent);
+    box-shadow:0 0 16px rgba(130,229,255,.70);
+    pointer-events:none;
+    z-index:6;
+}
+
+@media (max-width:700px){
+    .hero{min-height:92vh;}
+    .card{width:92%; padding:24px; margin:34px auto;}
+    .gallery img,
+    .gallery video{
+        width:min(280px, 86vw);
+        height:min(280px, 86vw);
+    }
+    .music-btn{
+        top:auto;
+        right:14px;
+        bottom:14px;
+        padding:9px 12px;
+        opacity:.92;
+    }
+}
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="music" loop>
+
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="clouds" aria-hidden="true"></div>
+<div class="rain-container" id="rain" aria-hidden="true"></div>
+<div class="leaf-layer" id="leaves" aria-hidden="true"></div>
+
+
+<section class="hero">
+    <h1 data-title="माझी Shree Sakhi🥀">माझी Shree Sakhi🥀</h1>
+    <p id="typing"></p>
+</section>
+
+
+<div class="card reveal">
+    <h2>💌 A Letter For You</h2>
+    <p>
+        Some people come into our lives unexpectedly
+        and make everything feel brighter.
+        <br><br>
+        Your smile, your kindness, and your presence
+        have a way of turning ordinary moments into
+        beautiful memories.
+        <br><br>
+        This little corner of the internet is dedicated to you.
+    </p>
+</div>
+
+<div class="card reveal">
+    <h2>📖 A Collection of kavi ha veda</h2>
+    <p>
+        Every memory, every smile, every conversation,
+        every moment that stayed in my spark...
+        found its way into these words. 💜
+    </p>
+</div>
+
+<!-- Kavita 1 -->
+
+<div class="card reveal" id="k1">
+    <h2>💜 My First Ever Kavita For You</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        This was the very first kavita I ever wrote for you —
+        straight from my heart, carrying every thought, emotion,
+        and memory that words could hold. 💜
+    </p>
+
+    <p>
+        चांदण्या रात्री भूतकली हसते,<br>
+        शेळी स्वप्नांत शांतशी वसते.<br>
+        फुलांनी सजलेली मृदूशी वाट,<br>
+        भय नव्हे इथे, फक्त शांत साथ.<br><br>
+
+        घेऊनी दोघांच्या हाताशी हाथ<br>
+        स्वप्न पाहता मैत्री चे आज<br>
+        किती ही लांब असलो<br>
+        तरी ही नात्यात दुरावा नाही<br>
+        आपण भेटलो याचा कुठलाही<br>
+        पुरावा नाही!<br><br>
+
+        म्हणून सांगतो कवी हा वेडा<br>
+        विचार येत असतात मनात<br>
+        पण कागदावर उतरवायला अशीच रात हवी<br>
+        मला फक्त तुझी आणि तुझीच साथ हवी!<br><br>
+
+        नसतेस आज जरर<br>
+        कुन्हा समोर केली असती मी कविता<br>
+        दुनिया सारी शाण्याणी भरलीय<br>
+        जगण्यात फक्त तुझीच पाहिजेल मला भूमिका!<br><br>
+
+        बघ हे जग किती सुंदर ये<br>
+        स्वप्नात बघू हे सारे<br>
+        येईल मी परत एकदा<br>
+        घेऊ सोबत निसर्गा चे वारे!<br><br>
+
+        बस झाल आता खरंच सांगतो<br>
+        तू परत भेटलीस यातच मी माझं सगळ सुख मानतो<br>
+        तुला कळतील का माझ्या ह्या भावना<br>
+        व्यक्त केल्या शिवाय मला राहावं ना..<br><br>
+
+        ह्या मित्रा ला एकच हाक दे<br>
+        मित्र काय असतो हे मीच सांगतो<br>
+        एक कवी त्याचे विचार मांडतो<br>
+        फक्त एका व्यक्ती साठी साऱ्या जगाला भांडतो!<br><br>
+
+        आपली साथ आणि मैत्री ची गाठ<br>
+        कायम पक्की असावी<br>
+        तू रुसलीस की मला त्याची जाण असावी<br>
+        तुझं हे हसण असाच असुदे<br>
+        डोळ्यातलं अश्रू कायम आतच असू दे<br>
+        आणि सोबत कायम हसू आणि हसतच राहू<br>
+        अशी प्रार्थना देवाला असावी!
+    </p>
+</div>
+
+
+<!-- Kavita 2 -->
+
+<div class="card reveal" id="k2">
+    <h2>🧸 भातुकलीचा खेळ</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        Childhood memories never truly leave us...
+        they simply wait for the right person to bring them back.
+    </p>
+
+    <p>
+        लहानशी दुनिया, मोठा पसारा<br>
+        भातुकलीचा खेळ, आनंदाचा तारा<br>
+        चिमुकल्या हातांनी उभारलं घर,<br>
+        गवताच्या स्वयंपाकाचा रंगला दरबार<br><br>
+
+        चुलीवर धूर, पण नाही आग<br>
+        गवताचं जेवण, तरी खुशहाल भाग<br>
+        भात भाजी अन कोरडं वरण<br>
+        खोटंखोटंच, पण किती गोड सारण<br><br>
+
+        कधी ताटलीत झाडाची पानं<br>
+        कधी वाटीभर मातीचं दान<br>
+        सोबत असायची दिशा ही आपली<br>
+        शेजारी असून ही घरा सारखी नाती जपली<br><br>
+
+        तू म्हणायचीस खेळू चला<br>
+        डोंगराला आग लागली पळा पळा<br>
+        रंगला किती दा लपंडवाचा खेळ<br>
+        भोकाड बाबा ने तर सगळ्यांना वेडच केलं<br><br>
+
+        तू असायचिस रेल्वे च इंजिन<br>
+        म्हणून तर ट्रेन चालायची आपली<br>
+        बिचाऱ्या साक्षी ची तर चूक पण नसायची<br>
+        तरी द्यायचीय ना तिला रोज टपली<br><br>
+
+        संध्याकाळ झाली, खेळही संपला,<br>
+        गवताचा शिजवलेला स्वप्नांचा डब्बा<br>
+        पण आठवणींचा वास अजूनही राहील<br>
+        भातुकलीचा खेळ मनातच कायमच राहील
+    </p>
+</div>
+
+
+<!-- Kavita 3 -->
+
+<div class="card reveal" id="k3">
+    <h2>🌹 तुझी साथ हवी</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        Some journeys become beautiful simply because of who walks beside us.
+    </p>
+
+    <p>
+        तुला पाहिलं की मला माझं बालपण आठवत<br>
+        मन माझं साऱ्या आठवणी साठवत<br>
+        विसरून जातो ही नाती सारी<br>
+        विसरून जातो मी दुनिया दारी<br>
+        तू सोबत असशील तर करूयात का<br>
+        या साऱ्या जगाची वारी?<br><br>
+
+        उजेड पडतो जसा सूर्य उगावल्या वर<br>
+        अंधार सारा निघून जातो<br>
+        तू सोबत असलीस की वेदना साऱ्या<br>
+        हसण्या वारी निघून जातो!<br><br>
+
+        वेळ काळ भय आणि चिंता<br>
+        सगळ्या पकडतात आपापल्या वाटा<br>
+        मैत्री आपली अथांग जशी ओहोटी च्या समुद्री लाटा!<br><br>
+
+        मी दिलेलं ते गुलाब पुष्प<br>
+        ठेवशील का ग कायम सोबत<br>
+        नसलास जरी हा वेडा कवी<br>
+        फक्त त्याला तुझी साथ हवी!<br><br>
+
+        राजवाडा नसेल, तरी तू राणी,<br>
+        मनामध्ये घरकुलाची कहाणी.<br>
+        तुझ्या स्पर्शानं उमलते भावना,<br>
+        असशील नेहमीच माझी प्रेरणा.
+    </p>
+</div>
+
+
+<!-- Kavita 4 -->
+
+<div class="card reveal" id="k4">
+    <h2>✨ जेव्हा भूतकाळ पुन्हा भेटला</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        The day an old friendship returned and brought childhood memories back to life.
+    </p>
+
+    <p>
+        ख्रिसमसच्या या शुभदिनी<br>
+        सारं जग उजळून गेलं<br>
+        अनपेक्षित त्या क्षणी<br>
+        पुन्हा भूतकाळ भेटून गेला.<br><br>
+
+        लहानपणीची सखी माझी<br>
+        आता पुन्हा नजरेत आली<br>
+        डोळ्यांत ओळख होती जुनी<br>
+        मनात आठवणी दरवळल्या भारी<br><br>
+
+        हसत हसत बोलत होतो<br>
+        गेल्या दिवसांचे गोड गाणे<br>
+        त्या शाळेच्या दारात उभे राहून<br>
+        आठवले पुन्हा ते खेळ मोकळे<br><br>
+
+        तेव्हा लपाछपी, आता गप्पा<br>
+        तेव्हा स्वप्नं, आता आठवणी<br>
+        वेळ गेली तरी मैत्री जिवंत<br>
+        सोबत असलीस की वाटत मला असल्या सारखं श्रीमंत
+    </p>
+</div>
+
+
+<!-- Kavita 5 -->
+
+<div class="card reveal" id="k5">
+    <h2>🍃 कॉफी, एक पान आणि तू</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        एका साध्या दुपारी, कॉफीच्या कपात पडलेलं एक छोटंसं पान...
+        आणि त्यातून जन्मलेली एक सुंदर आठवण. ☕🍃
+    </p>
+
+    <p>
+        आठवतो तो दिवस...<br>
+        तसा साधाच, पण सखी सोबत असला की काहीतरी खास वाटतो<br>
+        नदीकिनारी त्या कॅफेमध्ये बसलो होतो दोघही<br><br>
+
+        समोरून वाहणाऱ्या पाण्याइतकंच शांत होतं सारं काही<br>
+        समोर होते कॉफीचा कप<br>
+        वाऱ्याने झाड हललं<br>
+        आणि एक छोटंसं पान सरळ माझ्या कपात येऊन पडलं..<br><br>
+
+        मी कपातून काढलं ते पान<br>
+        तिने अलगद हातून ते घेतलं<br>
+        त्या पानाची झाली गोंडस अशी पर्स<br>
+        कॉफी थोडी गार झाली पण तो क्षण गरमच राहिला.<br><br>
+
+        कधी कधी वाटतं,<br>
+        अशा क्षणांसाठीच दिवस जगायचे असतात.<br>
+        कॉफी, सखी आणि एक पान…<br>
+        आणि त्या क्षणातलं आमचं स्वतःचं जग..🥀<br><br>
+
+        कारण तूच आहेस तो प्रश्न<br>
+        आणि तूच त्याचं उत्तर ही...
+    </p>
+</div>
+
+<!-- Kavita 6 -->
+
+<div class="card reveal" id="k6">
+    <h2>🦋 फुलपाखरांसोबत परत आलेल्या आठवणी</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        खूप वर्षांनी झालेल्या भेटीत, बालपण, हसू,
+        सूर्यास्त आणि मैत्री पुन्हा एकदा जिवंत झाली... 💜
+    </p>
+
+    <p>
+        खूप वर्षांनी भेटली ती बालपणातली माझी खास मैत्रीण<br>
+        सुरवातीला वाटल हे जणू स्वप्नच की काय<br>
+        बटरफ्लाय गार्डनमध्ये फिरताना<br>
+        फुलपाखरां सारख्या आठवणी उडत होत्या<br><br>
+
+        एकत्र चालताना गप्पा रंगल्या<br>
+        हसण्यात हरवलो जणू वेळच थांबला<br>
+        त्यात तो मोर दिसला<br>
+        झोका खेळून तर आनंदच विसला<br><br>
+
+        सूर्य मावळत होता, आकाशात केशरी रंग पसरले<br>
+        आम्ही वेडे हसत बसलो, billo सोबत तर हुंदडत फिरलो<br>
+        Sunset ची तर मज्जाच भारी<br>
+        पण गाण्यांनी आणली नाचायची बारी<br><br>
+
+        हातात आईस्क्रीम थोडं वितळत होतं<br>
+        पण मनात काहीसं नव्याने खुलत होतं<br>
+        क्षण थोडा होता पण आठवण कायमची झाली<br>
+        मनाच्या एका कोपऱ्यात ती मैत्री हलकीशी उजळली<br><br>
+
+        बकरी आणि भूतकली ची ती कहाणी<br>
+        लिहित राहील जो पर्यंत आहे समुद्रात पाणी...
+    </p>
+</div>
+
+
+<!-- Kavita 7 -->
+
+<div class="card reveal" id="k7">
+    <h2>🌙 माझी सावली</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही माणसं दूर जात नाहीत...
+        ती आपल्या आठवणींमध्ये आणि मनात कायम राहतात. 🫂
+    </p>
+
+    <p>
+        एका शांत रात्री कुणीतरी अलगद<br>
+        डोळ्यांवर हात ठेवला<br>
+        शब्द नाही, फक्त एक स्पर्श<br>
+        पण मन ओळखून गेलं क्षणात<br><br>
+
+        कसं नाही ओळखणार<br>
+        तूच तर होतीस ती<br>
+        जी पावसात चपला काढून नाचायची<br>
+        जी माझ्या सायकलच्या कॅरिअरवर बसून<br>
+        गाणी म्हणत जायची…<br><br>
+
+        जणू की एक मोरच...<br>
+        तेव्हापासूनच तर आवडतात मला<br>
+        मोर...<br><br>
+
+        तू परत आलीस…<br>
+        पण खरी गोष्ट अशी की<br>
+        तू कधीच गेली नव्हती..<br>
+        तू कायम होतीस इथेच<br><br>
+
+        माझ्या मनात, आठवणीत, आणि हृदयात…<br><br>
+
+        माझी परी<br>
+        माझी सखी<br>
+        माझी madam jiiii<br>
+        माझी rani sahiba<br>
+        माझी junnu<br>
+        आणि माझं अजूनही जिवंत असलेलं बालपण<br><br>
+
+        आज तुला नवीन नाव देतो<br>
+        माझी सावली 🫂🥀
+    </p>
+</div>
+
+
+<!-- Kavita 8 -->
+
+<div class="card reveal" id="k8">
+    <h2>⛵ कागदी होड्या आणि तू</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        शांत पाण्यावर तरंगणाऱ्या होड्यांसारख्या काही आठवणी असतात...
+        त्या कधीच बुडत नाहीत. 💜
+    </p>
+
+    <p>
+        नंगू पुंगू च्या शांत किनारी,<br>
+        हातात कागदी होड्या उभारी<br>
+        ओल्या मातीच्या सुवासात<br>
+        स्वप्नांची पाखरं पसरावी<br><br>
+
+        कागदाच्या होडीवर चॉकोपाईचा गोडवा<br>
+        गोडवा त्यात नाही तुझा हातात असावा<br>
+        तुझ्या हसण्याचा निरागस आवाज<br>
+        अस वाटतं रोज तिथे जावं आणि ऐकतच बसवा<br><br>
+
+        सखी, तू दिलीस चॉकोपाईची गोड भेट<br>
+        नशीब तू हाथ धरलास<br>
+        नाहीतर गेलो असतो पाण्यात थेट..<br><br>
+
+        आरशाच्या पाण्यात होड्या तरंगल्या<br>
+        एक होडी बुडालीच नाही..<br>
+        अशीच असते मैत्री आपली<br>
+        त्याच त्या होडी सारखी कधी न बुडणारी<br><br>
+
+        पाण्यात बघितलं प्रतिबिंब तुझं...<br>
+        काश मी पडलो असतो<br>
+        आत जाऊन ही तुलाच तर भेटलो असतो..
+    </p>
+</div>
+
+
+<!-- Kavita 9 -->
+
+<div class="card reveal" id="k9">
+    <h2>😊 माझं Smile</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही माणसं आनंद देत नाहीत...
+        तीच आनंदाचं कारण बनून जातात. 💜
+    </p>
+
+    <p>
+        तू आलीस आणि आयुष्य रंगवलं<br>
+        साध्या क्षणातही जणू आनंद भरवलं<br>
+        सतत हसते, पण मनात खूप समजूत<br>
+        तिच्या संगतीतच खरी मैत्रीची मजा मजबूत<br><br>
+
+        कधी काही न बोलता समजते ती<br>
+        माझ्या वेदनांमध्येही हास्याचं कारण बनते ती<br>
+        दिवस कितीही खराब गेला तरी<br>
+        तिचं एक हसू आणि सगळं सुख सापडतं पुन्हा खरी<br><br>
+
+        तू म्हणजे हसणाऱ्या क्षणांची राणी<br>
+        नजर जिथे तिथे फक्त तुझीच कहाणी<br><br>
+
+        जगात सगळं बदललं तरी चालेल<br>
+        पण माझी सखी मात्र कायमची पाहिजेल<br>
+        कारण तूच आहे जिच्यासाठी<br>
+        मी हसतो… अगदी मनापासून...<br><br>
+
+        कायम माझं 'smile' बनून राहण्यासाठी!
+    </p>
+</div>
+
+
+<!-- Kavita 10 -->
+
+<div class="card reveal" id="k10">
+    <h2>🌙 चाँद भी तुम, खुशी भी तुम</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        कुछ लोग सिर्फ ज़िंदगी का हिस्सा नहीं बनते...
+        वो हमारी खुशी और हमारी यादों का हिस्सा बन जाते हैं। 💜
+    </p>
+
+    <p>
+        हमारी ख़ुशी भी तुम<br>
+        हमारा चाँद भी तुम<br>
+        हमारी कहाणी का साथी भी तुम<br>
+        हर एक याद भी तुम..<br><br>
+
+        मस्ती भरे लम्हों में<br>
+        हमारी smile भी तुम<br>
+        ज़िंदगी के इस सफ़र में<br>
+        सबसे पसंदीदा रंग भी तुम...🌈<br><br>
+
+        जब उदासी घेर ले हमे<br>
+        तो पहला फ़रिश्ता हो तुम ...<br>
+        और जब हो ख़ुशी<br>
+        तो सबसे पहला रिश्ता हो तुम...<br><br>
+
+        दोस्ती का मतलब तब पूरा हुआ<br>
+        जब ज़िंदगी में आए तुम...<br><br>
+
+        क्योंकि...<br>
+        माझा आनंद पण तूच आणि चंद्र पण तूच🥀<br><br>
+
+        माझी परी<br>
+        माझी सखी<br>
+        माझी madam jiiii<br>
+        माझी rani sahiba<br>
+        माझी junnu<br>
+        माझा moon<br>
+        आणि आज पासून...<br>
+        माझी खुशी पण तूच...🌹
+    </p>
+</div>
+
+<!-- Kavita 11 -->
+
+<div class="card reveal" id="k11">
+    <h2>🦚 त्या दिवसाचा सुगंध</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही दिवस संपतात...
+        पण त्यांचा सुगंध आयुष्यभर मनात राहतो. 💜
+    </p>
+
+    <p>
+        क्षण छोटे होते, पण आठवणींचं सोनं झालं,<br>
+        आज सखीमुळे माझं संपूर्ण जग उजळून आलं.<br><br>
+
+        एकत्र पाहिलं नाचतं मोराचं कुटुंब,<br>
+        हसत गप्पा रंगल्या, विसरलो सारा अवकाश.<br><br>
+
+        तिच्या पाठीवरती विश्वासाचा हात ठेवलं,<br>
+        'बिल्लो'वर स्वार करताना तिला पहिलं पाऊल शिकवलं.<br><br>
+
+        चटकदार पाणीपुरीच्या चवीनं ओठांवर हसू आलं,<br>
+        त्या प्रत्येक क्षणात नातं एक नवीन वळणाला लागलं.<br><br>
+
+        क्षण गेले, पण मनात गंध राहिला,<br>
+        सखीच्या सहवासानं तो दिवस अमर झालाय खरंच,<br>
+        असं वाटून गेलं...
+    </p>
+</div>
+
+
+<!-- Kavita 12 -->
+
+<div class="card reveal" id="k12">
+    <h2>🫂 कायम तुझ्यासोबत</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही नाती वचनांनी नाही,
+        तर साथीच्या भावनेने जपली जातात. 💜
+    </p>
+
+    <p>
+        तुझे दुःख सारे माझ्या हृदयात घेईन<br>
+        तुझ्या डोळ्यातलं पाणी हसण्यात बदलीन.<br>
+        तू कोसळलीस तर मी आधार बनेन<br>
+        तुझ्या प्रत्येक वाटेवर सोबत राहीन.<br><br>
+
+        सखी,<br>
+        तू हरलीस तर मी आशा बनेन<br>
+        तू थकलीस तर मी श्वास बनेन.<br>
+        तू गप्प झालीस तर मी शब्द होईन<br>
+        तू हरवलीस तर मी मार्ग होईन.<br><br>
+
+        तुझ्या अंधारात मी उजेड होईन<br>
+        तुझ्या वेदनेला मी अर्थ देईन.<br>
+        जग सगळं दूर जरी गेले तरी<br>
+        सखी, मी कायमचा तुझाच राहीन.<br><br>
+
+        Thankoo नको तुझा हाथ हवा<br>
+        जीवनाच्या प्रत्येक वळणावर तुझी साथ हवी<br>
+        सगळ काही भेटेल मला<br>
+        फक्त तुझी एक छोटुशी smile havi 🤏🏻
+    </p>
+</div>
+
+
+<!-- Kavita 13 -->
+
+<div class="card reveal" id="k13">
+    <h2>🌙 काळ आकाश आणि पौर्णिमेचा चंद्र</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही लोक आपल्या आयुष्यात प्रकाश बनून येतात...
+        जसे पौर्णिमेचा चंद्र काळ्या आकाशात. 🌙
+    </p>
+
+    <p>
+        तुझ्यासोबतचे क्षण, जणू सोन्याची पाखरं<br>
+        डोळे मिटले तरी झरतात आठवणींची साखरं...<br><br>
+
+        बिल्लोवरची ती पहिली स्वारी<br>
+        आजही मनात असते भारी..<br><br>
+
+        मोरांच्या सावलीत पाहिलेला तो दिवस,<br>
+        आजही आयुष्यात सर्वात ठरतो खास...<br><br>
+
+        तुझं अस्तित्वच आहे माझी ओळख,<br>
+        तुझ्यावाचून जगणं म्हणजे फक्त एक पोकळ श्वास...<br><br>
+
+        माझ्या डोळ्यांत उमलतं स्वप्न तुझं<br>
+        तुझ्या सोबत असल्यावरच मी खऱ्या अर्थानं "मीच" असतो...<br><br>
+
+        With you beside me, my sky is complete<br>
+        Without you, my life is forever incomplete<br><br>
+
+        I'm काळ आकाश<br>
+        And you are my पौर्णिमेचा चंद्र..😁<br><br>
+
+        तूच चंद्र शोभतेस माझा<br>
+        मला आकाशच राहुदे<br>
+        एकुलती एक तू सखी<br>
+        मला मन भरून पाहू दे🥀
+    </p>
+</div>
+
+
+<!-- Kavita 14 -->
+
+<div class="card reveal" id="k14">
+    <h2>💫 बालपण अजून संपलेलं नाही</h2>
+
+    <p style="margin-bottom:25px;color:#b9eaff;">
+        काही माणसं परत भेटतात...
+        आणि अचानक जाणवतं की बालपण अजूनही जिवंत आहे. 💜
+    </p>
+
+    <p>
+        बाहेर च्या त्या झाडावर<br>
+        एकत्र लिहिलं नाव आपलं<br>
+        हसणं, खेळणं सगळं<br>
+        जणू होतं एक स्वप्नच आपलं!<br><br>
+
+        भातुकलीच्या खेळामध्ये<br>
+        तू आई, मी बाबा व्हायचो<br>
+        शतपावलीच्या वाटेवरती<br>
+        गप्पांच्या ओघात हरवायचो<br><br>
+
+        एकेक दिवस परत जिवंत झाला<br>
+        भातुकलीचा खेळ, आणि शाळेचा वर्ग<br>
+        तुझं हसणं अजूनही तसंच..<br>
+        जशी चंद्राची ती चंद्रकोर<br><br>
+
+        तू पुन्हा भेटलीस<br>
+        आणि माझ्या हास्याचे चांदणं पुन्हा उतरून गेलं<br><br>
+
+        शाळा सुटली की रोज तुझी वाट बघायचो<br>
+        दप्तर पाठीवर टाकून<br>
+        सगळी गर्दी बाजूला सारून<br>
+        फक्त तुझी एक झलक शोधायचो<br><br>
+
+        लपाछपी मध्ये तू लपलीस की<br>
+        सगळ्यांना विसरून मी<br>
+        फक्त तुलाच शोधायचो...<br><br>
+
+        तू अजूनही तीच आहेस<br>
+        परीसारखी, निरागस, गोड…<br>
+        आणि मी तोच तो धूम धूम बाबा<br>
+        जो कायम तुलाच शोधत राहील.<br><br>
+
+        "Madam Jii"<br>
+        तुमच्याशी बोलताना<br>
+        मन अजूनही लपाछपी खेळतं<br>
+        आणि हसताना वाटतं...<br>
+        बालपण अजून संपलेलं नाही 💜
+    </p>
+</div>
+
+
+<!-- Kavita 15 -->
+
+<div class="card reveal" id="k15">
+    <h2>🌹 एक नवीन सुरुवात</h2>
+
+    <p>
+        कालच्या आठवणी मनात जपून,<br>
+        उद्याची स्वप्नं डोळ्यांत भरूया...<br><br>
+
+        हातात हात नसेल कदाचित,<br>
+        पण मैत्रीची साथ कायम धरूया...<br><br>
+
+        जे हरवलं ते आठवण बनू दे,<br>
+        जे मिळालं ते आयुष्यभर जपूया...<br><br>
+
+        ही शेवटची कविता नाही,<br>
+        फक्त...<br>
+        एका नवीन सुरुवातीची चाहूल समजूया. 💜
+    </p>
+</div>
+
+
+<!-- Final Message -->
+
+<div class="card reveal">
+    <h2>💜 dear Sakhi 💜</h2>
+
+    <p>
+        काही लोक आयुष्यात येतात आणि निघून जातात...<br>
+        पण काही लोक आठवण बनत नाहीत,<br>
+        ते आपल्या आयुष्याचा एक भाग बनतात.<br><br>
+
+        या सगळ्या कविता,<br>
+        या सगळ्या आठवणी,<br>
+        हे सगळं हसणं...<br><br>
+
+        एका खास सखी साठी. 🌹
+    </p>
+</div>
+
+<div class="card reveal">
+    <h2>📸 Our Memories</h2>
+
+    <div class="gallery">
+        <img src="photo1.jpg" alt="Memory photo 1">
+        <img src="photo2.jpg" alt="Memory photo 2">
+        <img src="photo3.jpg" alt="Memory photo 3">
+        <img src="photo4.jpg" alt="Memory photo 4">
+        <img src="photo5.jpg" alt="Memory photo 5">
+        <video src="memories.mp4" controls preload="metadata"></video>
+    </div>
+</div>
+
+<footer>
+    <p class="quote">
+        "Some people are not replacements, they become a part of your spark."
+    </p>
+    <br>
+    🖤 Hate uhh 🖤🥀
+</footer>
+
+<script>
+/* Typing Effect */
+const text =
+"Some people enter our lives unexpectedly and become the most beautiful chapter of our story.";
+
+let i = 0;
+
+function typeWriter(){
+    if(i === 0){
+        const el = document.getElementById("typing");
+        if(el) el.classList.add("glitch");
+    }
+
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        // Slightly faster at start for a more “rainy” energetic feel
+        const speed = (i < 25) ? 34 : 45;
+        setTimeout(typeWriter, speed);
+    } else {
+        const el = document.getElementById("typing");
+        if(el) el.classList.remove("glitch");
+    }
+}
+
+typeWriter();
+
+
+/* Smooth rain, wet glass drops, and subtle leaves */
+(function initWeatherLayers(){
+    const container = document.getElementById('rain');
+    if(!container) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const compact = window.innerWidth < 700;
+    const streakCount = reduceMotion ? 34 : (compact ? 86 : 150);
+    const glassCount = reduceMotion ? 12 : (compact ? 22 : 38);
+    const frag = document.createDocumentFragment();
+
+    for(let i = 0; i < streakCount; i++){
+        const d = document.createElement('div');
+        d.className = 'rain-streak';
+        d.style.left = (Math.random() * 104 - 2) + 'vw';
+        d.style.setProperty('--streak-height', (compact ? 40 + Math.random() * 54 : 58 + Math.random() * 94).toFixed(0) + 'px');
+        d.style.setProperty('--alpha', (0.16 + Math.random() * (compact ? .18 : .26)).toFixed(2));
+        d.style.setProperty('--angle', (5 + Math.random() * 8).toFixed(1) + 'deg');
+        d.style.setProperty('--drift', (compact ? 7 + Math.random() * 12 : 10 + Math.random() * 18).toFixed(1) + 'vw');
+        d.style.setProperty('--streak-blur', (Math.random() * .45).toFixed(2) + 'px');
+        const duration = reduceMotion ? 8 + Math.random() * 5 : .9 + Math.random() * 1.25;
+        const delay = -Math.random() * duration;
+        d.style.setProperty('--duration', duration.toFixed(2) + 's');
+        d.style.setProperty('--delay', delay.toFixed(2) + 's');
+        frag.appendChild(d);
+    }
+
+    for(let i = 0; i < glassCount; i++){
+        const d = document.createElement('div');
+        d.className = 'glass-drop';
+        const near = Math.random() > .72;
+        d.style.left = (Math.random() * 96 + 2) + 'vw';
+        d.style.setProperty('--drop-w', (near ? 9 + Math.random() * 7 : 4 + Math.random() * 5).toFixed(1) + 'px');
+        d.style.setProperty('--drop-h', (near ? 38 + Math.random() * 38 : 18 + Math.random() * 32).toFixed(1) + 'px');
+        d.style.setProperty('--slide-x', (Math.random() * 8 - 4).toFixed(1) + 'vw');
+        d.style.setProperty('--scale', (near ? .92 + Math.random() * .38 : .68 + Math.random() * .28).toFixed(2));
+        d.style.setProperty('--alpha', ((near ? .42 : .24) + Math.random() * .18).toFixed(2));
+        d.style.setProperty('--drop-blur', (near ? Math.random() * .3 : .35 + Math.random() * .55).toFixed(2) + 'px');
+        const duration = reduceMotion ? 16 + Math.random() * 10 : 6.5 + Math.random() * 7;
+        const delay = -Math.random() * duration;
+        d.style.setProperty('--duration', duration.toFixed(2) + 's');
+        d.style.setProperty('--delay', delay.toFixed(2) + 's');
+        frag.appendChild(d);
+    }
+
+    container.appendChild(frag);
+
+    const leaves = document.getElementById('leaves');
+    if(!leaves) return;
+    const leafFrag = document.createDocumentFragment();
+    const leafCount = reduceMotion ? 4 : (compact ? 8 : 14);
+    for(let i = 0; i < leafCount; i++){
+        const leaf = document.createElement('span');
+        leaf.className = 'rain-leaf';
+        leaf.style.left = (Math.random() * 110 - 5) + 'vw';
+        leaf.style.setProperty('--leaf-w', (compact ? 12 + Math.random() * 12 : 16 + Math.random() * 18).toFixed(1) + 'px');
+        leaf.style.setProperty('--leaf-h', (compact ? 7 + Math.random() * 7 : 8 + Math.random() * 10).toFixed(1) + 'px');
+        leaf.style.setProperty('--leaf-alpha', (0.18 + Math.random() * .24).toFixed(2));
+        leaf.style.setProperty('--mid-x', (Math.random() * 42 - 18).toFixed(1) + 'vw');
+        leaf.style.setProperty('--end-x', (Math.random() * 34 - 22).toFixed(1) + 'vw');
+        leaf.style.setProperty('--start-rot', (Math.random() * 80 - 40).toFixed(1) + 'deg');
+        leaf.style.setProperty('--mid-rot', (120 + Math.random() * 170).toFixed(1) + 'deg');
+        leaf.style.setProperty('--end-rot', (300 + Math.random() * 220).toFixed(1) + 'deg');
+        const duration = reduceMotion ? 24 + Math.random() * 8 : 9 + Math.random() * 10;
+        const delay = -Math.random() * duration;
+        leaf.style.setProperty('--duration', duration.toFixed(2) + 's');
+        leaf.style.setProperty('--delay', delay.toFixed(2) + 's');
+        leafFrag.appendChild(leaf);
+    }
+    leaves.appendChild(leafFrag);
+})();
+
+/* Lazy poem-card background videos */
+(function initPoemCardVideos(){
+    const cards = Array.from({ length: 15 }, (_, i) => document.getElementById(`k${i + 1}`)).filter(Boolean);
+    if(!cards.length) return;
+
+    const videoSrc = 'poem-card-rain-leaves.mp4';
+    const videos = new Map();
+
+    function createVideo(card){
+        const video = document.createElement('video');
+        video.className = 'poem-card-video';
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'none';
+        video.setAttribute('muted', '');
+        video.setAttribute('loop', '');
+        video.setAttribute('autoplay', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('aria-hidden', 'true');
+        video.dataset.src = videoSrc;
+        card.classList.add('poem-video-card');
+        card.prepend(video);
+        videos.set(card, video);
+        return video;
+    }
+
+    function ensureLoaded(video){
+        if(!video.getAttribute('src')){
+            video.src = video.dataset.src;
+            video.load();
+        }
+    }
+
+    function safePlay(video){
+        ensureLoaded(video);
+        const playPromise = video.play();
+        if(playPromise && typeof playPromise.catch === 'function'){
+            playPromise.catch(() => {});
+        }
+    }
+
+    function pause(video){
+        video.pause();
+    }
+
+    cards.forEach(createVideo);
+
+    if('IntersectionObserver' in window){
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const video = videos.get(entry.target);
+                if(!video) return;
+                if(entry.isIntersecting){
+                    safePlay(video);
+                } else {
+                    pause(video);
+                }
+            });
+        }, { rootMargin:'650px 0px', threshold:0.02 });
+
+        cards.forEach(card => observer.observe(card));
+    } else {
+        cards.slice(0, 3).forEach(card => safePlay(videos.get(card)));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        videos.forEach(video => {
+            if(document.hidden) pause(video);
+        });
+    });
+})();
+
+/* Reveal Animation */
+
+function reveal(){
+    document.querySelectorAll(".reveal").forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+/* Cursor rain shimmer */
+document.addEventListener("mousemove", e => {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+
+    dot.style.left = (e.pageX - 3) + "px";
+    dot.style.top = (e.pageY - 6) + "px";
+
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 650);
+});
+
+
+/* Lightning splash on click */
+document.addEventListener("click", e => {
+    for(let k = 0; k < 10; k++){
+        const spark = document.createElement("span");
+        spark.className = "click-spark";
+        spark.style.position = "fixed";
+        spark.style.left = e.clientX + "px";
+        spark.style.top = e.clientY + "px";
+        spark.style.pointerEvents = "none";
+        spark.textContent = "";
+
+        const x = (Math.random() - 0.5) * 190;
+        const y = (Math.random() - 0.5) * 190;
+        const r = Math.random() * 120 - 60;
+
+        spark.animate([
+            {transform:`translate(0,0) rotate(${r}deg) scale(.65)`, opacity:.96},
+            {transform:`translate(${x}px,${y}px) rotate(${r + 36}deg) scale(1.05)`, opacity:0}
+        ], { duration: 850, easing:"cubic-bezier(.18,.7,.24,1)" });
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 900);
+    }
+});
+
+
+/* Music */
+function toggleMusic(){
+    const music = document.getElementById("music");
+    const btn = document.querySelector(".music-btn");
+    if(!music || !btn) return;
+
+    if(music.paused){
+        // Some browsers block autoplay until user gesture; button click is a user gesture.
+        music.play().then(() => {
+            btn.classList.add("playing");
+            btn.textContent = "⏸ Music";
+        }).catch((err) => {
+            console.warn("Music play blocked:", err);
+            btn.classList.remove("playing");
+            btn.textContent = "🎵 Music";
+        });
+    } else {
+        music.pause();
+        btn.classList.remove("playing");
+        btn.textContent = "🎵 Music";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const music = document.getElementById("music");
+    const btn = document.querySelector(".music-btn");
+    if(!music || !btn) return;
+
+    btn.addEventListener("click", () => {
+        // Ensure button label state is correct even if user clicks very fast.
+        if(music.paused) {
+            btn.textContent = "⏸ Music";
+        } else {
+            btn.textContent = "🎵 Music";
+        }
+    });
+
+    music.addEventListener("ended", () => {
+        btn.classList.remove("playing");
+        btn.textContent = "🎵 Music";
+    });
+});
+
+
+</script>
+
+
+</body>
+</html>
+
+
